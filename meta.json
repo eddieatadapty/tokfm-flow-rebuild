@@ -1,0 +1,65 @@
+{
+ "flows": [
+  {
+   "channel": "Meta",
+   "headline": "Bycie tatą to nie zawsze łatwa przygoda, ale jest piękna i dobra",
+   "paywall_opens_on": "the paused episode, yearly plan",
+   "note": "the 15-second clip from the ad, then Follow Czas Rodziców"
+  },
+  {
+   "channel": "Meta",
+   "headline": "One loud internet drama in every episode",
+   "paywall_opens_on": "Free vs Premium table, monthly plan",
+   "note": "the Niewielki piątek episode saved to Moja Playlista"
+  },
+  {
+   "channel": "Meta",
+   "headline": "The world, the economy and politics, without shallow shortcuts",
+   "paywall_opens_on": "yearly plan at $3.33 a month",
+   "note": "their show followed in Mój TOK"
+  }
+ ],
+ "prices": {
+  "yearly": "$39.99",
+  "monthly": "$3.99",
+  "source": "App Store listing (US); 199,00 zł / 19,99 zł on the Polish listing"
+ },
+ "today": {
+  "text": "every Meta ad links to audycje.tokfm.pl, and an install opens on the Start tab with no onboarding",
+  "source": "audit_frames"
+ },
+ "asks": [],
+ "rebuild": "each Meta ad opens the app on its own episode or promise, one question, something kept before the price, and a paywall that says what Premium adds",
+ "ideas": [
+  {
+   "n": 1,
+   "title": "Open on the episode the ad promised",
+   "screen": "Arrive",
+   "outcome": "CR +5–15%"
+  },
+  {
+   "n": 2,
+   "title": "One question, used on every screen after it",
+   "screen": "One question",
+   "outcome": "CR +5–10%"
+  },
+  {
+   "n": 3,
+   "title": "Something to keep before the price",
+   "screen": "First win",
+   "outcome": "CR +10–20%"
+  },
+  {
+   "n": 4,
+   "title": "A paywall that says what Premium adds",
+   "screen": "Paywall",
+   "outcome": "CR +5–15%"
+  },
+  {
+   "n": 5,
+   "title": "Closing the paywall keeps them listening",
+   "screen": "If they close",
+   "outcome": "CR +3–8%"
+  }
+ ]
+}
