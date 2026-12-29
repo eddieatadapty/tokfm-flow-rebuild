@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TOK FM × Adapty · Happy New Year 2027</title>
+<meta name="description" content="TOK FM: what your listeners love, your prices and five ideas for 2027. Happy New Year from Adapty.">
+<meta property="og:title" content="TOK FM: your 2026 in review, and five ideas for 2027">
+<meta property="og:description" content="TOK FM: what your listeners love, your prices and five ideas for 2027. Happy New Year from Adapty.">
+<meta property="og:url" content="https://eddieatadapty.github.io/tokfm-flow-rebuild/wrapped.html">
+<meta property="og:image" content="https://eddieatadapty.github.io/tokfm-flow-rebuild/assets/wrapped/tokfm-wrapped-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eddieatadapty.github.io/tokfm-flow-rebuild/assets/wrapped/tokfm-wrapped-og.jpg">
+<link rel="icon" href="assets/brand/appstore-icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#000a49;--warm:#c5c2e5;--gold:#E8CC8A;--glow:#10069f;--acc:#10069f;--goldT:#8A5F14;--fd:'Roboto',sans-serif;--fw:700;--line:rgba(255,255,255,.12);--mute:rgba(255,255,255,.62);--soft:rgba(255,255,255,.84);--ser:'Instrument Serif',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--deep);color:#fff;font-family:var(--fd);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+em{font-family:var(--ser);font-style:italic;font-weight:400;color:var(--gold);letter-spacing:0}
+#bg{position:fixed;inset:0;background:
+  radial-gradient(80% 60% at 85% 0%,color-mix(in srgb,var(--glow) 34%,transparent),transparent 70%),
+  radial-gradient(60% 50% at 0% 100%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 70%),
+  var(--deep)}
+#bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 25vh;opacity:.25;mask:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#app{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column}
+
+/* header */
+header{display:flex;align-items:center;gap:14px;padding:22px clamp(20px,4vw,56px);border-bottom:1px solid var(--line)}
+.who{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;letter-spacing:.01em}
+.who img{width:28px;height:28px;border-radius:7px}
+.who .x{color:var(--mute);font-weight:400}
+.sp{flex:1}
+.tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:2px}
+.lang a{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;color:var(--mute)}
+.lang a.on{background:#fff;color:var(--deep)}
+.lang:empty{display:none}
+.count{font-family:var(--mono);font-size:12px;color:var(--mute);min-width:52px;text-align:right}
+#app:not(.reading) .count{visibility:hidden}
+
+/* stage */
+main{position:relative;flex:1;min-height:0}
+.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.view.on{opacity:1;visibility:visible;transition:opacity .6s}
+.wrap{min-height:100%;max-width:1240px;margin:0 auto;padding:clamp(28px,5vh,64px) clamp(20px,4vw,56px) 110px;display:flex;flex-direction:column;justify-content:center}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,80px);align-items:center}
+.kick{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:28px;height:1px;background:var(--gold)}
+.hero h1{font-weight:var(--fw);font-size:clamp(40px,5.6vw,76px);line-height:1;letter-spacing:-.035em;margin:22px 0 22px;text-wrap:balance}
+.hero h1 em{font-size:1.08em}
+.lead{font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:var(--soft);max-width:520px;text-wrap:pretty}
+.minis{display:flex;margin:34px 0 36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.minis div{flex:1;padding:16px 18px 16px 0}
+.minis div+div{padding-left:18px;border-left:1px solid var(--line)}
+.minis b{display:block;font-weight:600;font-size:clamp(20px,2vw,28px);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.minis span{display:block;font-size:12.5px;color:var(--mute);margin-top:4px;line-height:1.35}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:99px;font-weight:600;font-size:15px;background:var(--gold);color:#17130a;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px);background:#fff}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28)}
+.btn.ghost:hover{border-color:#fff;background:transparent}
+.year{position:relative;text-align:center}
+.yr{font-family:var(--ser);font-size:clamp(120px,17vw,250px);line-height:.85;letter-spacing:-.02em;display:flex;justify-content:center}
+.yr .g,.yr .dg i{background:linear-gradient(180deg,#fff 10%,var(--gold) 90%);background-size:100% .85em;-webkit-background-clip:text;background-clip:text;color:transparent}
+.yr .dg{display:inline-block;height:.85em;overflow:hidden;vertical-align:top}
+.yr .dg i{display:block;font-style:normal;transition:transform 1.4s cubic-bezier(.7,0,.2,1)}
+.yr.roll .dg i{transform:translateY(-50%)}
+.clock{margin-top:26px;display:grid;justify-content:center;grid-auto-flow:column;gap:clamp(14px,2vw,28px);font-family:var(--mono)}
+.clock div{text-align:center}
+.clock b{display:block;font-weight:400;font-size:clamp(26px,2.6vw,38px);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.clock span{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.clockcap{margin-top:14px;font-size:13px;color:var(--mute)}
+
+/* slides */
+.slide{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,88px);align-items:center}
+.slide.solo{grid-template-columns:1fr;max-width:900px;width:100%;margin:0 auto}
+.yrvis{position:relative;text-align:center;flex-direction:column}.yrvis .yr{font-size:clamp(120px,15vw,220px)}
+.yrvis .clock{margin-top:22px}.yrvis .clock b{color:var(--gold)}
+body.shot .yr .dg i{transition:none}
+.no{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.1em;margin-bottom:18px}
+.slide h2{font-weight:var(--fw);font-size:clamp(32px,4.1vw,58px);line-height:1.04;letter-spacing:-.03em;margin:18px 0 0;text-wrap:balance}
+.slide h2 em{font-size:1.06em}
+.slide .p{font-size:clamp(16px,1.3vw,19px);line-height:1.6;color:var(--soft);margin-top:22px;max-width:600px;text-wrap:pretty}
+.big{display:flex;align-items:baseline;gap:14px;margin-top:26px;flex-wrap:wrap}
+.big b{font-family:var(--ser);font-weight:400;font-size:clamp(72px,9vw,132px);line-height:.9;letter-spacing:-.02em;color:#fff}
+.big b .st{color:var(--gold);font-size:.55em;margin-left:6px;vertical-align:.45em}
+.big span{font-size:15px;color:var(--mute);max-width:260px;line-height:1.4}
+.quotes{margin-top:28px;display:grid;gap:22px;max-width:640px}
+.quotes figure{border-left:1px solid var(--gold);padding-left:20px}
+.quotes blockquote{font-family:var(--ser);font-size:clamp(20px,1.9vw,26px);line-height:1.3;color:#fff}
+.quotes figcaption{font-size:12.5px;color:var(--mute);margin-top:8px;line-height:1.45}
+.rows{list-style:none;margin-top:30px;border-top:1px solid var(--line);max-width:680px}
+.rows li{display:grid;grid-template-columns:88px 1fr;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.rows b{font-family:var(--ser);font-weight:400;font-size:44px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.rows span{font-size:16.5px;line-height:1.45;color:var(--soft)}
+.note{margin-top:20px;font-size:15px;color:var(--soft);line-height:1.5;max-width:640px}
+.note b{color:#fff}
+.ideas{list-style:none;margin-top:30px;border-top:1px solid var(--line)}
+.ideas li{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:baseline;padding:17px 0;border-bottom:1px solid var(--line)}
+.ideas .n{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.ideas .t{font-size:clamp(16px,1.45vw,20px);font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.ideas .r{font-family:var(--mono);font-size:13px;color:var(--gold);white-space:nowrap}
+.nums{display:flex;gap:clamp(24px,4vw,64px);margin-top:30px;flex-wrap:wrap}
+.nums div{border-top:1px solid var(--gold);padding-top:14px;min-width:160px}
+.nums b{display:block;font-family:var(--ser);font-weight:400;font-size:clamp(56px,6.4vw,92px);line-height:.95;letter-spacing:-.02em}
+.nums span{display:block;font-size:14px;color:var(--mute);margin-top:8px}
+.chip{display:inline-flex;margin-top:24px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:8px 14px;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);border-radius:99px;color:var(--gold)}
+.src{margin-top:30px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.5);max-width:620px}
+.vis{position:relative;display:flex;justify-content:center;align-items:center;min-height:300px}
+.vis::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--glow) 40%,transparent),transparent 65%);filter:blur(10px)}
+.vis img.ph{position:relative;max-height:min(66vh,620px);max-width:100%;filter:drop-shadow(0 30px 60px rgba(0,0,0,.5))}
+.hang{position:relative;width:100%;height:min(62vh,560px)}
+.hang img{position:absolute;top:50%;height:86%;border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
+.hang img:nth-child(1){left:50%;transform:translate(-118%,-46%) rotate(-5deg);height:76%}
+.hang img:nth-child(2){left:50%;transform:translate(-50%,-50%);z-index:2}
+.hang img:nth-child(3){left:50%;transform:translate(18%,-46%) rotate(5deg);height:76%}
+.endbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.mid .clock{margin-top:28px}
+.mid .clock b{font-size:clamp(34px,3.6vw,52px);color:var(--gold)}
+
+/* reveal */
+.view .rv{opacity:0;transform:translateY(14px)}
+.view.on .rv{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*1ms + 120ms)}
+
+/* footer nav */
+nav.foot{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:16px;padding:18px clamp(20px,4vw,56px);background:linear-gradient(0deg,var(--deep) 40%,transparent)}
+.prog{flex:1;display:flex;gap:4px}
+.prog i{flex:1;height:2px;background:rgba(255,255,255,.16);border-radius:2px;overflow:hidden;position:relative;cursor:pointer}
+.prog i.done::after,.prog i.on::after{content:"";position:absolute;inset:0;background:var(--gold)}
+.arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.24);display:grid;place-items:center;font-size:18px;transition:border-color .2s,background .2s}
+.arrow:hover{border-color:#fff}
+.arrow:disabled{opacity:.3;cursor:default}
+.skip{font-size:13px;color:var(--mute);white-space:nowrap}
+.skip:hover{color:#fff}
+#app:not(.reading) nav.foot .prog,#app:not(.reading) nav.foot .arrow{display:none}
+#app:not(.reading) nav.foot{display:none}
+
+@media(max-width:860px){
+  header{padding:16px 20px;gap:10px}.tag{display:none}
+  .hero,.slide{grid-template-columns:1fr;gap:30px}
+  .hero .year{order:-1;text-align:left}.hero .yr,.hero .clock{justify-content:flex-start}
+  .yr{font-size:30vw}
+  .clock{gap:16px;margin-top:16px}.clock b{font-size:24px}
+  .wrap{justify-content:flex-start;padding-top:28px}
+  .vis{min-height:0}.vis img.ph{max-height:44vh}
+  .hang{height:44vh}
+  .minis{margin:26px 0 28px}
+  .rows li{grid-template-columns:64px 1fr}.rows b{font-size:34px}
+  .ideas li{grid-template-columns:34px 1fr;row-gap:4px}.ideas .r{grid-column:2}
+  nav.foot{padding:12px 20px 16px}.skip{display:none}
+  .who{white-space:nowrap}.minis b{font-size:18px;white-space:nowrap}.minis div{padding-right:10px}.minis div+div{padding-left:12px}
+}
+@media(max-width:520px){.who .x{display:none}}
+@media(prefers-reduced-motion:reduce){.view .rv,.view.on .rv{transition:none;opacity:1;transform:none}}
+
+/* GIF / og stage */
+#gs{display:none}
+body.gif #app,body.gif #bg{display:none}
+body.gif #gs{display:block;position:fixed;left:0;top:0;width:600px;height:var(--gh);overflow:hidden;background:
+  radial-gradient(70% 70% at 90% 0%,color-mix(in srgb,var(--glow) 38%,transparent),transparent 70%),var(--deep)}
+#gs canvas{position:absolute;inset:0;width:100%;height:100%}
+#gs .gtop{position:absolute;left:34px;top:30px;right:34px;display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600}
+#gs .gtop img{width:24px;height:24px;border-radius:6px}
+#gs .gtop .x{color:var(--mute);font-weight:400}
+#gs .gtop .tag{margin-left:auto;font-size:10px}
+#gs .gcopy{position:absolute;left:34px;bottom:34px;width:300px}
+#gs h2{font-weight:var(--fw);font-size:36px;line-height:1.02;letter-spacing:-.03em;margin:12px 0 12px}
+#gs .kick{font-size:10px}
+#gs p{font-size:13.5px;line-height:1.45;color:var(--soft)}
+#gs .pill{display:inline-flex;margin-top:16px;height:38px;align-items:center;padding:0 18px;border-radius:99px;background:var(--gold);color:#17130a;font-weight:600;font-size:13.5px}
+#gs .gyr{position:absolute;right:30px;top:96px;text-align:center;width:230px}
+#gs .gyr .yr{font-size:104px}
+#gs .gyr .clock{margin-top:12px;gap:12px}
+#gs .gyr .clock b{font-size:22px}
+#gs .gyr .clock span{font-size:8.5px}
+body.sq #gs .gcopy{left:40px;right:40px;width:auto;bottom:40px}
+body.sq #gs h2{font-size:34px}
+body.sq #gs .gyr{left:0;right:0;width:auto;top:78px}
+body.sq #gs .gyr .yr{font-size:120px}
+
+/* ===== Light theme (option C, chosen 2026-12-28) — one size up for reading ===== */
+:root{--paper:#F6F2EA;--ink:#141628;--gold:var(--goldT);--line:rgba(20,22,40,.14);--mute:rgba(20,22,40,.70);--soft:rgba(20,22,40,.90);
+  --ser:'DM Serif Display',Georgia,serif;--body:'DM Sans',system-ui,sans-serif;--mono:var(--body)}
+html,body{background:var(--paper);color:var(--ink);font-family:var(--body)}
+#bg{background:radial-gradient(70% 60% at 90% 0%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 70%),radial-gradient(60% 50% at 0% 100%,rgba(201,162,74,.12),transparent 70%),var(--paper)}
+#bg::after{display:none}
+em{font-family:var(--ser);font-style:italic;font-weight:400;color:var(--acc)}
+h1,h2{font-family:var(--ser)!important;font-weight:400!important;letter-spacing:-.01em!important;color:var(--ink)}
+.hero h1{font-size:clamp(46px,6vw,84px);line-height:1.02}
+.slide h2{font-size:clamp(38px,4.6vw,66px);line-height:1.06}
+.who{font-size:15.5px;color:var(--ink)}.who img{width:32px;height:32px}
+.kick,.tag{font-family:var(--body);font-weight:700;font-size:14px;letter-spacing:.09em;color:var(--gold)}
+.kick::before{background:var(--gold)}
+.no,.count{font-family:var(--body);font-weight:600;font-size:14.5px;letter-spacing:.04em;color:var(--mute)}
+.lead,.slide .p{font-size:clamp(19px,1.55vw,21.5px);line-height:1.6;color:var(--soft)}
+.minis b{font-family:var(--ser);font-weight:400;font-size:clamp(26px,2.4vw,34px)}
+.minis span{font-size:15px}
+.btn{height:56px;padding:0 28px;font-size:17px;background:var(--ink);color:#fff}
+.btn:hover{background:var(--acc)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid rgba(20,22,40,.3)}
+.btn.ghost:hover{border-color:var(--ink);background:transparent}
+.yr{font-family:var(--ser)}
+.yr .g,.yr .dg i{background-image:linear-gradient(180deg,var(--acc) 0%,var(--ink) 95%)}
+.clock{font-family:var(--body)}.clock b{font-weight:600;font-size:clamp(30px,2.9vw,42px);color:var(--ink)}
+.clock span{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--mute)}
+.clockcap{font-size:15px}
+.big b{font-family:var(--ser);color:var(--ink)}.big b .st{color:var(--gold)}
+.big span{font-size:17px}
+.quotes figure{border-left:2px solid var(--gold)}
+.quotes blockquote{font-family:var(--ser);font-size:clamp(23px,2.1vw,28px);line-height:1.35;color:var(--ink)}
+.quotes figcaption{font-size:15px}
+.rows b{font-family:var(--ser);font-size:48px;color:var(--acc)}
+.rows span{font-size:19.5px;color:var(--soft)}
+.note{font-size:18.5px}.note b{color:var(--ink)}
+.ideas .n{font-family:var(--body);font-weight:600;font-size:14.5px}
+.ideas .t{font-size:clamp(18px,1.6vw,22px);color:var(--ink)}
+.ideas .r{font-family:var(--body);font-weight:700;font-size:15.5px;color:var(--gold)}
+.nums div{border-top:2px solid var(--gold)}.nums b{font-family:var(--ser);color:var(--ink)}.nums span{font-size:16px}
+.chip{font-family:var(--body);font-weight:700;font-size:14.5px;letter-spacing:.02em;color:var(--gold);border:1.5px solid color-mix(in srgb,var(--gold) 55%,transparent)}
+.src{font-size:14.5px;color:rgba(20,22,40,.62)}
+.vis::before{background:radial-gradient(circle,color-mix(in srgb,var(--acc) 18%,transparent),transparent 65%)}
+.vis img.ph{filter:drop-shadow(0 26px 46px rgba(20,22,40,.22))}
+.hang img{box-shadow:0 26px 50px rgba(20,22,40,.22),0 0 0 1px rgba(20,22,40,.08)}
+.yrvis .clock b{color:var(--acc)}
+nav.foot{background:linear-gradient(0deg,var(--paper) 45%,transparent)}
+.prog i{background:rgba(20,22,40,.14);height:3px}.prog i.done::after,.prog i.on::after{background:var(--acc)}
+.arrow{width:48px;height:48px;border:1.5px solid rgba(20,22,40,.3);color:var(--ink);font-size:20px}.arrow:hover{border-color:var(--ink)}
+.skip{font-size:15px;color:var(--mute)}.skip:hover{color:var(--ink)}
+.lang{border-color:var(--line)}.lang a{font-size:13.5px}.lang a.on{background:var(--ink);color:#fff}
+@media(max-width:860px){
+  .lead,.slide .p{font-size:18.5px}.rows span{font-size:18px}.rows b{font-size:38px}
+  .quotes blockquote{font-size:22px}.ideas .t{font-size:18px}.src{font-size:14px}
+  .hero h1{font-size:44px}.slide h2{font-size:36px}.minis b{font-size:22px}.clock b{font-size:27px}
+}
+/* GIF stage */
+body.gif #gs{background:radial-gradient(70% 70% at 90% 0%,color-mix(in srgb,var(--acc) 15%,transparent),transparent 70%),var(--paper);color:var(--ink)}
+#gs h2{font-family:var(--ser);font-weight:400;letter-spacing:-.01em;font-size:40px}
+#gs p{color:var(--soft);font-size:15px}
+#gs .gtop{font-size:14px;color:var(--ink)}
+#gs .pill{background:var(--ink);color:#fff;font-size:14.5px;height:40px}
+#gs .gyr .clock b{color:var(--ink)}
+body.sq #gs h2{font-size:38px}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas class="fx" id="fx"></canvas>
+<div id="app">
+  <header>
+    <div class="who"><img src="assets/brand/appstore-icon.jpg" alt=""><span id="appname"></span><span class="x">× Adapty</span></div>
+    <div class="sp"></div>
+    <span class="tag" id="tag"></span>
+    <span class="lang" id="lang"></span>
+    <span class="count" id="count"></span>
+  </header>
+  <main id="stage"></main>
+  <nav class="foot">
+    <button class="arrow" id="prev" aria-label="Previous">←</button>
+    <div class="prog" id="prog"></div>
+    <button class="arrow" id="next" aria-label="Next">→</button>
+    <a class="skip" id="skip"></a>
+  </nav>
+</div>
+<noscript><p style="position:fixed;bottom:20px;left:20px;z-index:9"><a href="https://eddieatadapty.github.io/tokfm-flow-rebuild/?view=proto">Open the prototype</a> · <a href="https://eddieatadapty.github.io/tokfm-flow-rebuild/">Read the full audit</a> · <a href="https://calendly.com/d/cty4-37z-zqj">Book a demo</a></p></noscript>
+<div id="gs" aria-hidden="true">
+  <canvas id="gfx"></canvas>
+  <div class="gtop"><img src="assets/brand/appstore-icon.jpg" alt=""><span id="gname"></span><span class="x">× Adapty</span><span class="tag" id="gtag"></span></div>
+  <div class="gyr"><div class="yr"><span class="g">2027</span></div><div class="clock" id="gclock"></div></div>
+  <div class="gcopy"><div class="kick" id="gkick"></div><h2 id="gh"></h2><p id="gp"></p><span class="pill" id="gb"></span></div>
+</div>
+<script id="data" type="application/json">{"slug": "tokfm", "app": "TOK FM", "live": "https://eddieatadapty.github.io/tokfm-flow-rebuild/", "desc": "TOK FM: what your listeners love, your prices and five ideas for 2027. Happy New Year from Adapty.", "icon": "assets/brand/appstore-icon.jpg", "font": {"url": "https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap", "fd": "'Roboto',sans-serif", "fw": 700}, "c": {"deep": "#000a49", "warm": "#c5c2e5", "gold": "#E8CC8A", "glow": "#10069f", "accent": "#10069f"}, "names": {"en": "EN", "pl": "PL"}, "t": {"en": {"gift": {"k": "Happy New Year 2027 · from Adapty", "h": "Your year in review, <em>and the one ahead.<\/em>", "p": "What your listeners love, what Premium costs and five ideas for 2027, read from your App Store pages, your reviews and your screens.", "gifh": "Your year in review, <em>and the one ahead.<\/em>", "gifp": "Five ideas for 2027, from your own reviews and screens.", "b": "Read your year", "gifb": "Read your year →", "skip": "Skip to the audit", "minis": [{"n": "4.4★", "t": "from 4,057 ratings in Poland"}, {"n": "5", "t": "ideas for 2027"}, {"n": "+10–20%", "t": "Premium subscriptions"}]}, "cards": [{"k": "Your 2026 in review", "h": "We spent 2026 <em>listening with you.<\/em>", "p": "We read your listeners’ reviews, your prices and the screens a new listener meets first.", "hang": ["assets/wrapped/appstore-shot-1.jpg", "assets/wrapped/appstore-shot-3.jpg", "assets/wrapped/appstore-shot-5.jpg"], "ms": 7500}, {"k": "What listeners love", "bigFirst": 1, "big": "4.4", "star": 1, "lab": "from 4,057 ratings in Poland", "quotes": [{"q": "“Świetne radio. Dobra aplikacja.”", "by": "October 2026 · our translation: “Great radio. Good app.”"}, {"q": "“Dawno nie miałem w ręku tak porządnie zaprojektowanej aplikacji. Wygodna, intuicyjna, przejrzysta.”", "by": "January 2024 · our translation: “I haven’t held an app this well designed in a long time. Convenient, intuitive, clear.”"}], "src": "Polish App Store, 29 December 2026. Quotes are word for word.", "ms": 12000}, {"k": "What the reviews say", "h": "It is <em>about the journalism.<\/em>", "rows": [{"n": "59", "t": "praise the journalism, the hosts and the programmes"}, {"n": "47", "t": "say the app is easy, clear or just works"}, {"n": "38", "t": "love listening when they want: archive, podcasts, downloads"}, {"n": "21", "t": "made it a daily habit"}], "note": "<b>What they want more of:<\/b> control over play order and the queue, a dark mode, a tablet layout.", "src": "We read all 313 reviews of 4 and 5 stars on the Polish App Store, 29 Nov 2022 to 2 Oct 2026; most are from 2023. One review can count in more than one row.", "ms": 12500}, {"k": "Where listeners arrive", "h": "The app opens <em>on a menu.<\/em>", "p": "Your ads link to audycje.tokfm.pl, and a new install opens on the Start tab: live radio and a grid of shows. A first launch could open on the episode the listener came for.", "pic": "assets/wrapped/today.png", "src": "Your ads in the Meta Ad Library, December 2026; the Start tab redrawn from your App Store screenshots."}, {"k": "Your prices", "h": "Say what <em>the year saves.<\/em>", "p": "$39.99 a year is $3.33 a month, 16% less than $3.99 monthly; in Poland 199,00 zł a year is 17% less than 19,99 zł a month. Live radio stays free.", "chip": "Idea 4 · +5–15% subscriptions", "pic": "assets/wrapped/paywall-c.png", "src": "App Store price lists, US and Poland: yearly and monthly subscriptions.", "ms": 10000}, {"k": "The year ahead", "h": "Five ideas <em>for 2027<\/em>", "ideas": [{"t": "Open on the episode the ad promised", "r": "+5–15% subscriptions"}, {"t": "One question, used on every screen after it", "r": "+5–10% subscriptions"}, {"t": "Something to keep before the price", "r": "+10–20% subscriptions"}, {"t": "A paywall that says what Premium adds", "r": "+5–15% subscriptions"}, {"t": "Closing the paywall keeps them listening", "r": "+3–8% subscriptions"}], "src": "Ranges are Adapty’s for a change of this size, not measured on TOK FM.", "ms": 12000}, {"k": "The biggest opportunity", "h": "Something to keep, <em>before the price.<\/em>", "big": "+10–20%", "lab": "Premium subscriptions", "p": "Hear the 15-second clip from the ad and follow Czas Rodziców before any paywall.", "pic": "assets/wrapped/do-a.png", "src": "Idea 3. Adapty’s range."}, {"k": "One more idea", "h": "Close the paywall, <em>keep listening.<\/em>", "p": "Live radio is free today. Let ✕ open Radio TOK FM live, with one month of Premium at $3.99 offered once.", "chip": "Idea 5 · +3–8% subscriptions", "pic": "assets/wrapped/offer.png", "src": "App Store price list: monthly subscription, $3.99.", "ms": 10000}, {"k": "On the move", "h": "TOK FM goes <em>where they go.<\/em>", "big": "10", "lab": "reviews say they listen in the car, travelling or on a bike", "p": "A saved episode in Moja Playlista is ready for the drive, on Apple CarPlay too.", "pic": "assets/wrapped/do-b.png", "src": "The same 313 reviews of 4 and 5 stars on the Polish App Store.", "ms": 10000}, {"k": "Midnight", "h": "What 2027 <em>could look like<\/em>", "nums": [{"n": "+10–20%", "t": "Premium subscriptions"}, {"n": "+5–10%", "t": "ARPU"}], "src": "The ideas overlap, so they don’t add up. Test them one at a time.", "mid": 1}, {"k": "1 January 2027", "h": "Happy New Year 2027, <em>TOK FM.<\/em>", "p": "The full audit is one tap away: three first launches in your design, one per Meta ad, with all five ideas on their screens.", "end": 1, "src": "Sources: App Store (Poland, US), Meta Ad Library, 29 December 2026."}]}, "pl": {"gift": {"k": "Szczęśliwego Nowego Roku 2027 · od Adapty", "h": "Wasz rok w skrócie, <em>i ten, który nadchodzi.<\/em>", "p": "Co kochają Wasi słuchacze, ile kosztuje Premium i pięć pomysłów na 2027, z Waszych stron w App Store, opinii i ekranów.", "gifh": "Wasz rok w skrócie, <em>i ten, który nadchodzi.<\/em>", "gifp": "Pięć pomysłów na 2027, z Waszych opinii i ekranów.", "b": "Czytaj Wasz rok", "gifb": "Czytaj Wasz rok →", "skip": "Przejdź do audytu", "minis": [{"n": "4,4★", "t": "z 4057 ocen w Polsce"}, {"n": "5", "t": "pomysłów na 2027"}, {"n": "+10–20%", "t": "subskrypcji Premium"}], "gifk": "Dla TOK FM · od Adapty"}, "cards": [{"k": "Wasz 2026 w skrócie", "h": "Spędziliśmy 2026, <em>słuchając razem z Wami.<\/em>", "p": "Przeczytaliśmy opinie Waszych słuchaczy, Wasze ceny i ekrany, które nowy słuchacz widzi jako pierwsze.", "hang": ["assets/wrapped/appstore-shot-1.jpg", "assets/wrapped/appstore-shot-3.jpg", "assets/wrapped/appstore-shot-5.jpg"], "ms": 7500}, {"k": "Co kochają słuchacze", "bigFirst": 1, "big": "4,4", "star": 1, "lab": "z 4057 ocen w Polsce", "quotes": [{"q": "„Świetne radio. Dobra aplikacja.”", "by": "październik 2026"}, {"q": "„Dawno nie miałem w ręku tak porządnie zaprojektowanej aplikacji. Wygodna, intuicyjna, przejrzysta.”", "by": "styczeń 2024"}], "src": "Polski App Store, 29 grudnia 2026. Cytaty dosłowne.", "ms": 12000}, {"k": "Co mówią opinie", "h": "Chodzi <em>o dziennikarstwo.<\/em>", "rows": [{"n": "59", "t": "chwali dziennikarstwo, prowadzących i audycje"}, {"n": "47", "t": "pisze, że aplikacja jest prosta, przejrzysta albo po prostu działa"}, {"n": "38", "t": "lubi słuchać, kiedy chce: archiwum, podcasty, pobrane"}, {"n": "21", "t": "słucha codziennie"}], "note": "<b>Czego chcieliby więcej:<\/b> kontroli nad kolejnością odtwarzania, trybu ciemnego, widoku na tablet.", "src": "Przeczytaliśmy wszystkie 313 opinii z 4 i 5 gwiazdkami w polskim App Store, od 29 lis 2022 do 2 paź 2026; większość z 2023 roku. Jedna opinia może liczyć się w kilku wierszach.", "ms": 12500}, {"k": "Gdzie trafiają słuchacze", "h": "Aplikacja otwiera się <em>na menu.<\/em>", "p": "Wasze reklamy prowadzą do audycje.tokfm.pl, a nowa instalacja otwiera się na zakładce Start: radio na żywo i siatka audycji. Pierwsze uruchomienie mogłoby otworzyć odcinek, po który przyszli.", "pic": "assets/wrapped/today.png", "src": "Wasze reklamy w Meta Ad Library, grudzień 2026; zakładka Start odtworzona z Waszych zrzutów ekranu w App Store."}, {"k": "Wasze ceny", "h": "Powiedzcie, <em>ile daje rok.<\/em>", "p": "W Polsce 199,00 zł za rok to 17% mniej niż 19,99 zł miesięcznie; w USA 39,99 $ za rok to 3,33 $ miesięcznie, 16% mniej niż 3,99 $. Radio na żywo zostaje za darmo.", "chip": "Pomysł 4 · +5–15% subskrypcji", "pic": "assets/wrapped/paywall-c.png", "src": "Cenniki App Store, Polska i USA: subskrypcja roczna i miesięczna.", "ms": 10000}, {"k": "Rok, który nadchodzi", "h": "Pięć pomysłów <em>na 2027<\/em>", "ideas": [{"t": "Otwórzcie odcinek, który obiecała reklama", "r": "+5–15% subskrypcji"}, {"t": "Jedno pytanie, wykorzystane na każdym kolejnym ekranie", "r": "+5–10% subskrypcji"}, {"t": "Coś do zachowania przed ceną", "r": "+10–20% subskrypcji"}, {"t": "Paywall, który mówi, co daje Premium", "r": "+5–15% subskrypcji"}, {"t": "Zamknięcie paywalla nie przerywa słuchania", "r": "+3–8% subskrypcji"}], "src": "Przedziały to szacunki Adapty dla zmiany tej skali, nie pomiary na TOK FM.", "ms": 12000}, {"k": "Największa szansa", "h": "Coś do zachowania, <em>zanim padnie cena.<\/em>", "big": "+10–20%", "lab": "subskrypcji Premium", "p": "Posłuchać 15-sekundowego fragmentu z reklamy i zaobserwować Czas Rodziców przed jakimkolwiek paywallem.", "pic": "assets/wrapped/do-a.png", "src": "Pomysł 3. Przedział Adapty."}, {"k": "Jeszcze jeden pomysł", "h": "Zamknij paywall, <em>słuchaj dalej.<\/em>", "p": "Radio na żywo jest dziś darmowe. Niech ✕ otwiera Radio TOK FM na żywo, z jednym miesiącem Premium za 19,99 zł zaproponowanym raz.", "chip": "Pomysł 5 · +3–8% subskrypcji", "pic": "assets/wrapped/offer.png", "src": "Cennik App Store: subskrypcja miesięczna, 19,99 zł (3,99 $ w USA).", "ms": 10000}, {"k": "W drodze", "h": "TOK FM jedzie <em>tam, gdzie oni.<\/em>", "big": "10", "lab": "opinii mówi o słuchaniu w aucie, w podróży albo na rowerze", "p": "Odcinek zapisany w Mojej Playliście czeka na drogę, także w Apple CarPlay.", "pic": "assets/wrapped/do-b.png", "src": "Te same 313 opinii z 4 i 5 gwiazdkami w polskim App Store.", "ms": 10000}, {"k": "Północ", "h": "Jak może wyglądać <em>2027<\/em>", "nums": [{"n": "+10–20%", "t": "subskrypcji Premium"}, {"n": "+5–10%", "t": "ARPU"}], "src": "Pomysły się nakładają, więc się nie sumują. Testujcie je po kolei.", "mid": 1}, {"k": "1 stycznia 2027", "h": "Szczęśliwego Nowego Roku 2027, <em>TOK FM!<\/em>", "p": "Pełny audyt jest o jedno dotknięcie: trzy pierwsze uruchomienia w Waszym designie, po jednym na reklamę Meta, z pięcioma pomysłami na ekranach.", "end": 1, "src": "Źródła: App Store (Polska, USA), Meta Ad Library, 29 grudnia 2026. Tłumaczenie na polski: nasze."}]}}, "ui": {"pl": {"start": "Czytaj Wasz rok", "skip": "Przejdź do audytu", "until": "do 2027", "d": "dni", "h": "godz.", "m": "min", "s": "sek.", "b1": "Otwórz prototyp", "b2": "Przeczytaj pełny audyt", "b3": "Umów demo", "again": "Od początku", "now": "Szczęśliwego Nowego Roku. 2027 już jest.", "tag": "Szczęśliwego Nowego Roku 2027"}}, "demo": "https://calendly.com/d/cty4-37z-zqj"}</script>
+<script>
+(() => {
+const D = JSON.parse(document.getElementById('data').textContent);
+const Q = new URLSearchParams(location.search);
+const $ = s => document.querySelector(s);
+const langs = Object.keys(D.t), L = langs.includes(Q.get('lang')) ? Q.get('lang') : langs[0], T = D.t[L], G = T.gift;
+document.documentElement.lang = L;
+const link = p => { const q = [p, L !== langs[0] ? 'lang=' + L : ''].filter(Boolean).join('&'); return D.live + (q ? '?' + q : ''); };
+const UI = Object.assign({en:{start:'Read your year',skip:'Skip to the audit',until:'until 2027',d:'days',h:'hrs',m:'min',s:'sec',b1:'Open the prototype',b2:'Read the full audit',b3:'Book a demo',again:'From the top',now:'Happy New Year. 2027 is here.',tag:'Happy New Year 2027'},
+  fr:{start:'Lire votre année',skip:'Aller à l’audit',until:'avant 2027',d:'jours',h:'h',m:'min',s:'s',b1:'Ouvrir le prototype',b2:'Lire l’audit complet',b3:'Réserver une démo',again:'Revoir depuis le début',now:'Bonne année. 2027 est là.',tag:'Bonne année 2027'}}, D.ui || {});
+const U = Object.assign({}, UI.en, UI[L] || {}, G.ui || {});
+const esc = s => String(s ?? '');
+const pad = n => String(n).padStart(2, '0');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches || Q.has('shot');
+if (Q.has('shot')) document.body.classList.add('shot');
+
+/* ── fireworks + champagne, both pure functions of time (so the GIF is deterministic) ── */
+const rnd = s => { let x = Math.sin(s * 9301 + 49297) * 233280; return x - Math.floor(x); };
+const COLS = [D.c.goldT || '#8A5F14', D.c.accent || D.c.glow, '#C9A24A', D.c.accent || D.c.glow];
+function bubbles(ctx, W, H, t, n) {
+  for (let i = 0; i < n; i++) {
+    const sp = 14 + rnd(i * 3.1) * 26, y0 = rnd(i * 7.7) * (H + 40);
+    const y = ((y0 - t * sp) % (H + 40) + H + 40) % (H + 40) - 20;
+    const x = rnd(i * 1.3) * W + Math.sin(t * (0.4 + rnd(i) * 0.6) + i) * 8;
+    const r = 0.6 + rnd(i * 5.5) * 1.5, a = (0.25 + 0.5 * Math.abs(Math.sin(t * 1.3 + i))) * (0.35 + rnd(i * 2.2) * 0.65);
+    ctx.globalAlpha = a * 0.55; ctx.fillStyle = i % 3 ? '#C9A24A' : (D.c.accent || D.c.glow);
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+function burst(ctx, x, y, age, seed, R) {          /* age in s, R = radius px */
+  if (age < 0 || age > 2.6) return;
+  const n = 46, life = 2.6, g = R * 0.32;
+  for (let i = 0; i < n; i++) {
+    const an = (i / n) * Math.PI * 2 + rnd(seed + i) * 0.12, v = R * (0.72 + rnd(seed * 3 + i) * 0.34);
+    const pos = a => { const k = 1 - Math.exp(-a * 2.4); return [x + Math.cos(an) * v * k, y + Math.sin(an) * v * k + g * a * a]; };
+    const a1 = age, a0 = Math.max(0, age - 0.18), [x1, y1] = pos(a1), [x0, y0] = pos(a0);
+    const fade = Math.max(0, 1 - age / life);
+    ctx.globalAlpha = fade * (age > 1.4 ? 0.6 + 0.4 * Math.sin(age * 30 + i) : 1);
+    ctx.strokeStyle = COLS[(i + seed) % COLS.length]; ctx.lineWidth = Math.max(1, R / 110);
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+  }
+  if (age < 0.25) { ctx.globalAlpha = 1 - age / 0.25; ctx.fillStyle = '#C9A24A'; ctx.beginPath(); ctx.arc(x, y, R * 0.05, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1;
+}
+function trail(ctx, x, y, age, H) {               /* the rising shell before a burst; age<0 */
+  if (age >= 0 || age < -0.7) return;
+  const k = 1 + age / 0.7, yy = H + 10 - (H + 10 - y) * (1 - (1 - k) * (1 - k));
+  ctx.globalAlpha = 0.8; ctx.strokeStyle = D.c.gold; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x, yy + 22); ctx.stroke(); ctx.globalAlpha = 1;
+}
+function fitCanvas(cv, W, H) { const r = Math.min(2, devicePixelRatio || 1); cv.width = W * r; cv.height = H * r; const c = cv.getContext('2d'); c.setTransform(r, 0, 0, r, 0, 0); return c; }
+
+/* ── countdown ── */
+const TARGET = new Date(2027, 0, 1, 0, 0, 0).getTime();
+const clockHTML = (ms, withDays) => {
+  const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  const cells = withDays ? [[d, U.d], [pad(h), U.h], [pad(m), U.m], [pad(x), U.s]] : [[pad(h), U.h], [pad(m), U.m], [pad(x), U.s]];
+  return cells.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
+};
+
+/* ── GIF / og mode ── */
+if (Q.has('gif')) {
+  document.body.classList.add('gif'); if (Q.has('sq')) document.body.classList.add('sq');
+  const GH = Q.has('sq') ? 600 : 400; document.body.style.setProperty('--gh', GH + 'px');
+  $('#gname').textContent = D.app; $('#gtag').textContent = U.tag;
+  $('#gkick').textContent = G.gifk || ('To ' + D.app + ' · from Adapty');
+  $('#gh').innerHTML = G.gifh || G.h; $('#gp').textContent = G.gifp || G.p; $('#gb').textContent = G.gifb || (U.start + ' →');
+  const cv = $('#gfx'), ctx = fitCanvas(cv, 600, GH);
+  const sq = Q.has('sq'), cx = sq ? 300 : 485, cy = sq ? 150 : 150;
+  const shots = [[3.0, cx, cy - 20, 3, sq ? 120 : 92], [3.55, cx - (sq ? 170 : 110), cy + 30, 11, sq ? 90 : 70], [3.9, cx + (sq ? 170 : 90), cy + 50, 17, sq ? 84 : 62], [4.6, cx - 40, cy - 40, 23, sq ? 100 : 76]];
+  window.GIF_MS = 6400;
+  window.gifAt = ms => {
+    const t = ms / 1000; ctx.clearRect(0, 0, 600, GH);
+    bubbles(ctx, 600, GH, t + 4, 46);
+    shots.forEach(([t0, x, y, sd, R]) => { trail(ctx, x, y, t - t0, GH); burst(ctx, x, y, t - t0, sd, R); });
+    const left = Math.max(0, 3000 - ms);
+    $('#gclock').innerHTML = clockHTML(Math.ceil(left / 1000) * 1000, false);
+  };
+  gifAt(+(Q.get('t') || 0));
+  return;
+}
+
+/* ── page ── */
+$('#appname').textContent = D.app; $('#tag').textContent = U.tag;
+$('#skip').textContent = G.skip || U.skip; $('#skip').href = link('');
+if (langs.length > 1) $('#lang').innerHTML = langs.map(l => `<a class="${l === L ? 'on' : ''}" href="wrapped.html?lang=${l}">${D.names[l]}</a>`).join('');
+const cards = T.cards, N = cards.length;
+const stage = $('#stage');
+const mini = (G.minis || []).map(m => `<div><b>${m.n}</b><span>${m.t}</span></div>`).join('');
+const heroDigits = `<div class="yr" id="yr" role="img" aria-label="2027"><span class="g">202</span><span class="dg"><i>6<br>7</i></span></div>`;
+let html = `<section class="view" data-i="0"><div class="wrap"><div class="hero">
+  <div><div class="kick rv">${esc(G.k)}</div><h1 class="rv" style="--d:80">${G.h}</h1><p class="lead rv" style="--d:160">${esc(G.p)}</p>
+  <div class="minis rv" style="--d:240">${mini}</div>
+  <div class="ctas rv" style="--d:320"><button class="btn" id="go">${esc(G.b || U.start)} <span>→</span></button><a class="btn ghost" href="${link('')}">${esc(G.skip || U.skip)}</a></div></div>
+  <div class="year rv" style="--d:120">${heroDigits}<div class="clock" id="clock"></div><div class="clockcap" id="clockcap"></div></div>
+</div></div></section>`;
+const vis = c => c.mid ? `<div class="vis yrvis rv" style="--d:200"><div class="yr roll" role="img" aria-label="2027"><span class="g">202</span><span class="dg"><i>6<br>7</i></span></div><div class="clock" data-mid></div></div>` : c.hang ? `<div class="vis rv" style="--d:200"><div class="hang">${c.hang.map(s => `<img src="${s}" alt="">`).join('')}</div></div>`
+  : c.pic ? `<div class="vis rv" style="--d:200"><img class="ph" src="${c.pic}" alt=""></div>` : '';
+cards.forEach((c, i) => {
+  const v = vis(c), mid = c.mid, end = c.end;
+  let b = `<div class="no rv">${pad(i + 1)} / ${pad(N)}</div>`;
+  if (c.k) b += `<div class="kick rv" style="--d:40">${esc(c.k)}</div>`;
+  if (c.big && c.bigFirst) b += `<div class="big rv" style="--d:80"><b>${c.big}${c.star ? '<span class="st">★</span>' : ''}</b><span>${esc(c.lab)}</span></div>`;
+  if (c.h) b += `<h2 class="rv" style="--d:80">${c.h}</h2>`;
+  if (c.big && !c.bigFirst) b += `<div class="big rv" style="--d:140"><b>${c.big}${c.star ? '<span class="st">★</span>' : ''}</b><span>${esc(c.lab)}</span></div>`;
+  if (c.p) b += `<p class="p rv" style="--d:160">${c.p}</p>`;
+  if (c.quotes) b += `<div class="quotes rv" style="--d:220">${c.quotes.map(q => `<figure><blockquote>${q.q}</blockquote><figcaption>${q.by}</figcaption></figure>`).join('')}</div>`;
+  if (c.rows) b += `<ol class="rows rv" style="--d:220">${c.rows.map(r => `<li><b>${r.n}</b><span>${r.t}</span></li>`).join('')}</ol>`;
+  if (c.note) b += `<p class="note rv" style="--d:300">${c.note}</p>`;
+  if (c.ideas) b += `<ol class="ideas rv" style="--d:200">${c.ideas.map((x, j) => `<li><span class="n">${pad(j + 1)}</span><span class="t">${x.t}</span><span class="r">${x.r}</span></li>`).join('')}</ol>`;
+  if (c.nums) b += `<div class="nums rv" style="--d:200">${c.nums.map(x => `<div><b>${x.n}</b><span>${x.t}</span></div>`).join('')}</div>`;
+  if (c.chip) b += `<div><span class="chip rv" style="--d:260">${esc(c.chip)}</span></div>`;
+  if (end) b += `<div class="endbtns rv" style="--d:240"><a class="btn" href="${link('view=proto')}">${U.b1} <span>→</span></a><a class="btn ghost" href="${link('')}">${U.b2} <span>→</span></a><a class="btn ghost" href="${D.demo}" target="_blank" rel="noopener">${U.b3} <span>↗</span></a></div>`;
+  if (c.src) b += `<p class="src rv" style="--d:340">${c.src}</p>`;
+  if (end) b += `<p style="margin-top:22px"><button class="skip rv" style="--d:380" id="again">↺ ${U.again}</button></p>`;
+  html += `<section class="view" data-i="${i + 1}" ${mid ? 'data-midnight' : ''}${end ? ' data-end' : ''}><div class="wrap"><div class="slide ${v ? '' : 'solo'}"><div>${b}</div>${v}</div></div></section>`;
+});
+stage.innerHTML = html;
+$('#prog').innerHTML = cards.map((_, i) => `<i data-j="${i + 1}"></i>`).join('');
+const views = [...stage.children];
+let cur = -1;
+const fx = $('#fx'); let fctx, FW = 0, FH = 0;
+const size = () => { FW = innerWidth; FH = innerHeight; fctx = fitCanvas(fx, FW, FH); };
+size(); addEventListener('resize', size);
+let shows = [];                                   /* fireworks scheduled in page time */
+const fire = (k = 3) => { const t = performance.now() / 1000, big = Math.min(FW, 1200);
+  for (let j = 0; j < k; j++) shows.push([t + 0.7 + j * 0.55, FW * (0.55 + rnd(t + j) * 0.38), FH * (0.18 + rnd(t * 2 + j) * 0.3), Math.floor(rnd(t + j * 9) * 40), big * (0.09 + rnd(j + t) * 0.05)]); };
+function show(i) {
+  i = Math.max(0, Math.min(N, i)); if (i === cur) return; cur = i;
+  views.forEach((v, j) => v.classList.toggle('on', j === i));
+  views[i].scrollTop = 0;
+  $('#app').classList.toggle('reading', i > 0);
+  $('#count').textContent = i ? pad(i) + ' / ' + pad(N) : '';
+  [...$('#prog').children].forEach((p, j) => { p.classList.toggle('done', j + 1 < i); p.classList.toggle('on', j + 1 === i); });
+  $('#prev').disabled = i === 0; $('#next').disabled = i === N;
+  if (!RM && (views[i].hasAttribute('data-midnight') || views[i].hasAttribute('data-end'))) fire(views[i].hasAttribute('data-end') ? 2 : 4);
+  const u = new URL(location); i ? u.searchParams.set('card', i) : u.searchParams.delete('card'); history.replaceState(null, '', u);
+}
+$('#go').onclick = () => show(1);
+$('#prev').onclick = () => show(cur - 1);
+$('#next').onclick = () => show(cur + 1);
+$('#prog').onclick = e => { const j = e.target.dataset.j; if (j) show(+j); };
+$('#again').onclick = () => show(0);
+addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'Escape') show(0); });
+let tx = null; stage.addEventListener('touchstart', e => tx = [e.touches[0].clientX, e.touches[0].clientY], {passive: true});
+stage.addEventListener('touchend', e => { if (!tx) return; const dx = e.changedTouches[0].clientX - tx[0], dy = e.changedTouches[0].clientY - tx[1]; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+/* countdown */
+const tick = () => {
+  const left = TARGET - Date.now();
+  if (left > 0) { $('#clock').innerHTML = clockHTML(left, true); $('#clockcap').textContent = U.until; }
+  else { $('#clock').innerHTML = ''; $('#clockcap').textContent = U.now; }
+  document.querySelectorAll('[data-mid]').forEach(el => el.innerHTML = clockHTML(0, false));
+};
+tick(); setInterval(tick, 1000);
+setTimeout(() => $('#yr').classList.add('roll'), RM ? 0 : 700);
+if (!RM) setTimeout(() => fire(3), 1500);
+
+/* animation loop */
+const t0 = performance.now() / 1000;
+const loop = () => {
+  const t = performance.now() / 1000; fctx.clearRect(0, 0, FW, FH);
+  bubbles(fctx, FW, FH, t - t0 + 3, Math.round(Math.min(90, FW / 16)));
+  shows = shows.filter(s => t - s[0] < 2.8);
+  shows.forEach(([ts, x, y, sd, R]) => { trail(fctx, x, y, t - ts, FH); burst(fctx, x, y, t - ts, sd, R); });
+  requestAnimationFrame(loop);
+};
+if (!RM) loop(); else bubbles(fctx, FW, FH, 3, 60);
+show(Math.max(0, Math.min(N, +(Q.get('card') || 0))));
+if (RM) { $('#yr').classList.add('roll'); }
+})();
+</script>
+</body>
+</html>
